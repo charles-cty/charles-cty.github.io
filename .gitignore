@@ -1,0 +1,6 @@
+# Hexo dependencies & cache
+hexo/node_modules/
+hexo/db.json
+hexo/.deploy*/
+*.log
+.DS_Store

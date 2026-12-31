@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="<%= config.language || 'zh-CN' %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <%
+    var pageTitle = config.title;
+    if (page.title) {
+      pageTitle = page.title + ' - ' + config.title;
+    } else if (is_archive()) {
+      pageTitle = '归档 - ' + config.title;
+    } else if (is_tag()) {
+      pageTitle = '#' + page.tag + ' - ' + config.title;
+    }
+  %>
+  <title><%= pageTitle %></title>
+  <% if (page.excerpt) { %>
+  <meta name="description" content="<%= strip_html(page.excerpt).trim().replace(/\s+/g, ' ') %>">
+  <% } else if (config.description) { %>
+  <meta name="description" content="<%= config.description %>">
+  <% } %>
+  <link rel="stylesheet" href="<%= url_for('/css/style.css') %>">
+</head>
+<body>
+  <div class="container">
+    <%- partial('_partial/header') %>
+    <main class="main">
+      <%- body %>
+    </main>
+    <%- partial('_partial/footer') %>
+  </div>
+</body>
+</html>

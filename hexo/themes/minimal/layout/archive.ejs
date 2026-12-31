@@ -1,0 +1,22 @@
+<section class="archive">
+  <%
+    var lastYear;
+    page.posts.each(function(post) {
+      var year = post.date.year();
+      if (year !== lastYear) {
+        if (lastYear !== undefined) { %>
+          </div>
+        <% }
+        lastYear = year; %>
+        <h2 class="archive-year"><%= year %></h2>
+        <div class="post-list">
+      <% } %>
+      <article class="post-item">
+        <time class="post-date" datetime="<%= post.date.toISOString() %>"><%= date(post.date, 'MM-DD') %></time>
+        <a class="post-link" href="<%= url_for(post.path) %>"><%= post.title || '无标题' %></a>
+      </article>
+    <% });
+    if (lastYear !== undefined) { %>
+      </div>
+    <% } %>
+</section>

@@ -1,0 +1,24 @@
+<section class="post-list">
+  <% page.posts.each(function(post) { %>
+    <article class="post-item">
+      <time class="post-date" datetime="<%= post.date.toISOString() %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+      <a class="post-link" href="<%= url_for(post.path) %>"><%= post.title || '无标题' %></a>
+    </article>
+  <% }); %>
+</section>
+
+<% if (page.total > 1) { %>
+  <nav class="pagination">
+    <% if (page.prev) { %>
+      <a href="<%= url_for(page.prev_link) %>">&larr; 上一页</a>
+    <% } else { %>
+      <span></span>
+    <% } %>
+    <span class="page-info"><%= page.current %> / <%= page.total %></span>
+    <% if (page.next) { %>
+      <a href="<%= url_for(page.next_link) %>">下一页 &rarr;</a>
+    <% } else { %>
+      <span></span>
+    <% } %>
+  </nav>
+<% } %>

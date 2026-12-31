@@ -1,0 +1,59 @@
+# Site
+title: Charles's Blog
+subtitle: ''
+description: ''
+author: Charles
+language: zh-CN
+timezone: Asia/Shanghai
+
+# URL
+url: https://charles-cty.github.io/blog
+root: /blog/
+permalink: :year/:month/:day/:title/
+
+# Directories
+source_dir: source
+public_dir: ../blog
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+scaffold_dir: scaffolds
+
+# Writing
+new_post_name: :title.md
+default_layout: post
+titlecase: false
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: true
+
+# Syntax highlight (built-in Hexo prism/highlight)
+syntax_highlighter: highlight.js
+highlight:
+  line_number: false
+  auto_detect: true
+  tab_replace: ''
+  wrap: true
+  hljs: false
+
+# Home page
+index_generator:
+  path: ''
+  per_page: 20
+  order_by: -date
+
+# Archives
+archive_generator:
+  per_page: 0
+  yearly: true
+  monthly: false
+  daily: false
+
+# Date / Time format
+date_format: YYYY-MM-DD
+time_format: HH:mm:ss
+
+# Extensions
+theme: minimal

@@ -1,0 +1,11 @@
+<section class="tag-page">
+  <h1 class="section-title">#<%= page.tag %></h1>
+  <div class="post-list">
+    <% page.posts.each(function(post) { %>
+      <article class="post-item">
+        <time class="post-date" datetime="<%= post.date.toISOString() %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+        <a class="post-link" href="<%= url_for(post.path) %>"><%= post.title || '无标题' %></a>
+      </article>
+    <% }); %>
+  </div>
+</section>

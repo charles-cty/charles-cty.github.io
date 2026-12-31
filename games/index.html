@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Games - Charles</title>
+  <meta name="description" content="Small web games and experiments.">
+  <style>
+    :root {
+      --bg: #f5f0e8;
+      --surface: #fcf9f4;
+      --surface-hover: #efe8dc;
+      --fg: #2b241d;
+      --muted: #6e6357;
+      --subtle: #9a8d7e;
+      --border: #e3dacc;
+      --border-strong: #cfc2b0;
+      --accent: #b87333;
+      --font-sans: "Segoe UI Variable", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 860px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .header {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.9rem;
+    }
+
+    .nav a {
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      color: var(--fg);
+    }
+
+    .nav a.active {
+      font-weight: 500;
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      padding: 56px 0 64px;
+    }
+
+    .page-title {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    .page-title .dot {
+      color: var(--accent);
+    }
+
+    .page-desc {
+      margin: 0 0 40px;
+      max-width: 480px;
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .card-index {
+      display: block;
+      margin-bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--subtle);
+    }
+
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .card-meta {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--subtle);
+    }
+
+    .card-arrow {
+      color: var(--muted);
+      transition: color 0.18s ease, transform 0.18s ease;
+    }
+
+    .card:hover .card-arrow {
+      color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    /* Footer */
+    .footer {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--subtle);
+    }
+
+    .footer a {
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .footer a:hover {
+      color: var(--fg);
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 0 20px;
+      }
+
+      .main {
+        padding: 40px 0 48px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <a class="brand" href="/">CHARLES</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/blog/">Blog</a>
+        <a href="/games/" class="active">Games</a>
+        <a href="https://github.com/charles-cty" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <main class="main">
+      <h1 class="page-title">Games<span class="dot">.</span></h1>
+      <p class="page-desc">一些网页小游戏与实验。</p>
+
+      <div class="grid">
+        <a class="card" href="/games/gomoku.html">
+          <span class="card-index">01</span>
+          <h2 class="card-title">五子棋 · Rapfi</h2>
+          <p class="card-desc">内嵌 Rapfi WebAssembly 引擎的人机对战，支持切换无禁手规则。</p>
+          <div class="card-meta">
+            <span>/games/gomoku.html</span>
+            <span class="card-arrow" aria-hidden="true">&rarr;</span>
+          </div>
+        </a>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>&copy; 2026 Charles</span>
+      <a href="https://github.com/charles-cty" target="_blank" rel="noopener">github.com/charles-cty</a>
+    </footer>
+  </div>
+</body>
+</html>

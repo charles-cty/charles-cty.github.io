@@ -1,0 +1,8 @@
+<header class="site-header">
+  <a class="site-title" href="<%= url_for('/') %>"><%= config.title %></a>
+  <nav class="site-nav">
+    <a href="<%= url_for('/') %>" class="<%= is_home() ? 'active' : '' %>">文章</a>
+    <a href="<%= url_for('/archives/') %>" class="<%= is_archive() ? 'active' : '' %>">归档</a>
+    <a href="/">主页</a>
+  </nav>
+</header>
